@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mashaallahtarbeyya-cpu.github.io/Maktab-lostad/sitemap.xml
