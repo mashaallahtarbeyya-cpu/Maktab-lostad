@@ -5,23 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب الأستاذ | اللغة العربية - إعداديات الريادة</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f7f2e9;margin:0;color:#222}
-.top{background:#1a5c3a;color:#fff;padding:8px;text-align:center;font-size:13px}
+:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5;--w:260px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.8}
+.top{background:var(--g);color:#fff;padding:8px;text-align:center;font-size:13px}
 .top a{color:#ffe08a;text-decoration:none;font-weight:bold}
-header{background:#fff;padding:22px;text-align:center;box-shadow:0 2px 10px #0001}
-header h1{margin:0;color:#1a5c3a;font-size:34px} header p{color:#666;margin:5px 0}
-nav{background:#1a5c3a;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-nav a{color:#fff;text-decoration:none;background:#2a7a50;padding:8px 14px;border-radius:20px;font-size:14px}
-.search{max-width:600px;margin:20px auto;padding:0 15px} .search input{width:100%;padding:14px;border-radius:30px;border:2px solid #1a5c3a;font-size:16px;text-align:center}
-.wrap{max-width:900px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
-.card h2{color:#1a5c3a;margin-top:0}
+header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
+header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
+header::before{right:5%} header::after{left:5%}
+header h1{margin:0;color:var(--g);font-size:32px}
+header p{color:#555;margin:4px 0;font-size:14px}
+.layout{display:flex;align-items:flex-start;max-width:1200px;margin:auto}
+/* الشريط الجانبي */
+aside{width:var(--w);flex-shrink:0;background:#fff;margin:15px;border-radius:16px;box-shadow:0 2px 10px #0002;position:sticky;top:15px;max-height:calc(100vh - 30px);overflow-y:auto;border-top:5px solid var(--g)}
+aside h3{margin:0;padding:14px;background:var(--g);color:#fff;text-align:center;font-size:16px}
+.grp{border-bottom:1px solid #e3ece6}
+.grp>button{width:100%;background:none;border:0;padding:13px 16px;font:bold 15px Tahoma,Arial;color:var(--g);text-align:right;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.grp>button:hover{background:var(--g3)}
+.grp>button::after{content:"◂";transition:.25s;font-size:13px}
+.grp.open>button{background:var(--g3)}
+.grp.open>button::after{transform:rotate(-90deg)}
+.sub{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fafdfb}
+.sub a{display:block;padding:9px 30px 9px 14px;color:#333;text-decoration:none;font-size:14px;border-right:3px solid transparent}
+.sub a:hover{background:var(--g3);color:var(--g);border-right-color:var(--gold)}
+/* المحتوى */
+main{flex:1;min-width:0;padding:15px 0 15px 15px}
+.search{margin-bottom:15px}
+.search input{width:100%;padding:13px;border-radius:30px;border:2px solid var(--g);font-size:16px;text-align:center;font-family:inherit}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g);scroll-margin-top:15px}
+.card h2{color:var(--g);margin-top:0;padding-bottom:8px;border-bottom:2px dashed #cfe3d6}
+.card h3{color:var(--g2);margin-bottom:6px}
 .badge{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px}
-.btn{background:#1a5c3a;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}
-.btn2{background:#e8a020} .btn3{background:#fff;color:#1a5c3a;border:2px solid #1a5c3a}
-table{width:100%;border-collapse:collapse} td,th{border:1px solid #ddd;padding:8px;text-align:center} th{background:#1a5c3a;color:#fff}
-footer{background:#1a5c3a;color:#fff;text-align:center;padding:20px;margin-top:20px}
+.btn{background:var(--g);color:#fff;border:none;padding:11px 16px;border-radius:10px;font:bold 14px Tahoma,Arial;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}
+.btn2{background:var(--gold)} .btn3{background:#fff;color:var(--g);border:2px solid var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:var(--g);color:#fff}
+.scroll{overflow-x:auto}
+footer{background:var(--g);color:#fff;text-align:center;padding:20px;margin-top:20px}
 footer a{color:#ffe08a}
+/* الهاتف */
+.burger{display:none;position:fixed;bottom:18px;right:18px;z-index:30;background:var(--gold);color:#fff;border:0;border-radius:50%;width:54px;height:54px;font-size:24px;box-shadow:0 3px 10px #0004;cursor:pointer}
+.veil{display:none;position:fixed;inset:0;background:#0006;z-index:19}
+@media(max-width:800px){
+ .layout{display:block}
+ aside{position:fixed;top:0;right:0;bottom:0;margin:0;border-radius:0;max-height:none;z-index:20;transform:translateX(105%);transition:transform .3s}
+ aside.show{transform:none}
+ .veil.show{display:block}
+ .burger{display:block}
+ main{padding:12px}
+ header::before,header::after{display:none}
+}
+@media print{aside,.burger,.top,.search{display:none}}
 </style>
 </head>
 <body>
@@ -33,31 +69,66 @@ footer a{color:#ffe08a}
 <p>الأستاذ: الحسن أيت لحسن | 2026 / 2027</p>
 </header>
 
-<nav>
-<a href="#jidad">📝 الجذاذات</a>
-<a href="#mouzakirat">📜 المذكرات</a>
-<a href="#forod">📝 الفروض</a>
-<a href="#takhtit">📅 التخطيط</a>
-<a href="#daftar">📖 دفتر النصوص</a>
-<a href="#maana">💡 إحياء المعنى</a>
-<a href="#maana">💡المستجد التربوي</a>
-  <a href="maktab.html">💡خزانة الأستاذ</a>
-</nav>
+<button class="burger" onclick="toggleSide()" aria-label="القائمة">☰</button>
+<div class="veil" id="veil" onclick="toggleSide()"></div>
 
+<div class="layout">
+<aside id="side">
+<h3>☰ القائمة الرئيسية</h3>
+
+<div class="grp open"><button>📝 الجذاذات</button><div class="sub">
+<a href="#j1">🎧 فهم المسموع: موهبة تنتصر</a>
+<a href="#j2">🗣️ التحدث ص 32</a>
+<a href="#j3">📖 الجملة الاسمية ص 33</a>
+</div></div>
+
+<div class="grp"><button>📜 المذكرات الوزارية</button><div class="sub">
+<a href="#mouzakirat">مذكرة تنظيم السنة الدراسية</a>
+<a href="#mouzakirat">مذكرة إعداديات الريادة</a>
+<a href="#mouzakirat">مذكرة التقويم والفروض</a>
+<a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">🏛️ موقع الوزارة</a>
+</div></div>
+
+<div class="grp"><button>📝 الفروض والتقويم</button><div class="sub">
+<a href="#forod">المراقبة المستمرة 1</a>
+</div></div>
+
+<div class="grp"><button>📅 التخطيط</button><div class="sub">
+<a href="#takhtit">المرحلة 1 - الأولى إعدادي</a>
+</div></div>
+
+<div class="grp"><button>📖 دفتر النصوص</button><div class="sub">
+<a href="#daftar">قالب دفتر النصوص</a>
+</div></div>
+
+<div class="grp"><button>💡 إحياء المعنى</button><div class="sub">
+<a href="#maana">البصمة ديال مكتب الأستاذ</a>
+<a href="#maana">المستجد التربوي</a>
+</div></div>
+
+<div class="grp"><button>🗄️ خزانة الأستاذ</button><div class="sub">
+<a href="maktab.html">دخول الخزانة</a>
+</div></div>
+
+<div class="grp"><button>🌐 روابط</button><div class="sub">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">موقع الأستاذ الحسن أيت لحسن</a>
+<a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">وزارة التربية الوطنية</a>
+</div></div>
+</aside>
+
+<main>
 <div class="search"><input id="s" oninput="search()" placeholder="🔍 قلب على أي درس... مثال: موهبة تنتصر"></div>
-
-<div class="wrap">
 
 <div class="card">
 <h2>⭐ آخر ما تنزل</h2>
 <p><span class="badge">جديد</span> <b>فهم المسموع: موهبة تنتصر - ص 30</b> - المرحلة 1 / الوحدة 2</p>
-<a class="btn" href="#jidad">قراءة الجذاذة</a>
+<a class="btn" href="#j1">قراءة الجذاذة</a>
 <a class="btn btn2" href="#mouzakirat">آخر المذكرات الوزارية</a>
 </div>
 
 <div class="card" id="jidad">
 <h2>📝 الجذاذات - التعليم الصريح</h2>
-<div class="item">
+<div class="item" id="j1">
 <h3>🎧 فهم المسموع: موهبة تنتصر - ص 30</h3>
 <p><b>المرحلة 1:</b> الهوايات والاهتمامات | <b>الوحدة 2:</b> اهتماماتي الفنية | <b>نوع النص:</b> سردي</p>
 <p><b>الأهداف:</b> فهم النص المسموع - تحديد الشخصية والحدث - استخراج القيم: الصبر والانتصار</p>
@@ -70,12 +141,12 @@ footer a{color:#ffe08a}
 <button class="btn" onclick="window.print()">🖨️ طباعة / تحميل الجذاذة</button>
 </div>
 <hr>
-<div class="item">
+<div class="item" id="j2">
 <h3>🗣️ التحدث: أعبر عن اهتماماتي الفنية المفضلة - ص 32</h3>
 <p>قريبا - الحصة الموالية مباشرة بعد فهم المسموع</p>
 </div>
 <hr>
-<div class="item">
+<div class="item" id="j3">
 <h3>📖 الظاهرة اللغوية: الجملة الاسمية - ص 33</h3>
 <p>قريبا - المبتدأ والخبر</p>
 </div>
@@ -91,20 +162,20 @@ footer a{color:#ffe08a}
 
 <div class="card" id="forod">
 <h2>📝 الفروض - المراقبة المستمرة 1</h2>
-<table><tr><th>المجال</th><th>النقطة</th></tr>
+<div class="scroll"><table><tr><th>المجال</th><th>النقطة</th></tr>
 <tr><td>فهم المقروء - استخراج الأفكار</td><td>/ 8</td></tr>
 <tr><td>المعجم والتعابير</td><td>/ 4</td></tr>
 <tr><td>الظاهرة اللغوية: الجملة الفعلية والاسمية</td><td>/ 4</td></tr>
 <tr><td>الإنتاج الكتابي: نص سردي</td><td>/ 4</td></tr>
-<tr><td><b>المجموع</b></td><td><b>/ 20</b></td></tr></table>
+<tr><td><b>المجموع</b></td><td><b>/ 20</b></td></tr></table></div>
 </div>
 
 <div class="card" id="takhtit">
 <h2>📅 التخطيط - المرحلة 1 - الأولى إعدادي</h2>
-<table><tr><th>الأسبوع</th><th>الحصة 1</th><th>الحصة 2</th><th>الحصة 3</th><th>الحصة 4</th></tr>
+<div class="scroll"><table><tr><th>الأسبوع</th><th>الحصة 1</th><th>الحصة 2</th><th>الحصة 3</th><th>الحصة 4</th></tr>
 <tr><td>الأسبوع 1</td><td>المعجم ص 6</td><td>فهم المسموع: الأديب الناشئ ص 10</td><td>التحدث ص 12</td><td>الجملة الفعلية ص 13</td></tr>
 <tr><td>الأسبوع 3</td><td>دعم الوحدة 1</td><td>المعجم ص 26</td><td><b>موهبة تنتصر ص 30 ← أنت هنا</b></td><td>التحدث ص 32</td></tr>
-<tr><td>الأسبوع 4</td><td>الجملة الاسمية ص 33</td><td>الطلاقة: هكذا بدأت المسرح</td><td>ورشة الكتابة 2</td><td>دعم المرحلة 1</td></tr></table>
+<tr><td>الأسبوع 4</td><td>الجملة الاسمية ص 33</td><td>الطلاقة: هكذا بدأت المسرح</td><td>ورشة الكتابة 2</td><td>دعم المرحلة 1</td></tr></table></div>
 </div>
 
 <div class="card" id="daftar">
@@ -121,7 +192,7 @@ footer a{color:#ffe08a}
 <p><b>درس موهبة تنتصر:</b> الله عطى لكل واحد موهبة. المشكل ماشي في الموهبة، المشكل هو ملي كنستسلمو. بطل النص ما انتصرش حيت موهوب، انتصر حيت صبر.</p>
 <p><b>سؤال للحياة:</b> شنو هي الموهبة اللي عطاك الله؟ وشنو غادي تدير بيها هاد الأسبوع؟</p>
 </div>
-
+</main>
 </div>
 
 <footer>
@@ -132,11 +203,34 @@ footer a{color:#ffe08a}
 </footer>
 
 <script>
-function search(){
-let v=document.getElementById('s').value.toLowerCase();
-document.querySelectorAll('.item').forEach(e=>{
-e.style.display=e.innerText.toLowerCase().includes(v)?'block':'none';
+// القوائم المنسدلة: واحدة مفتوحة في كل مرة
+document.querySelectorAll('.grp').forEach(function(g){
+  var sub=g.querySelector('.sub');
+  if(g.classList.contains('open'))sub.style.maxHeight=sub.scrollHeight+'px';
+  g.querySelector('button').addEventListener('click',function(){
+    var was=g.classList.contains('open');
+    document.querySelectorAll('.grp').forEach(function(o){
+      o.classList.remove('open');o.querySelector('.sub').style.maxHeight=0;
+    });
+    if(!was){g.classList.add('open');sub.style.maxHeight=sub.scrollHeight+'px';}
+  });
 });
+// إغلاق الشريط بعد الضغط على رابط (الهاتف)
+document.querySelectorAll('.sub a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('side').classList.remove('show');
+    document.getElementById('veil').classList.remove('show');
+  });
+});
+function toggleSide(){
+  document.getElementById('side').classList.toggle('show');
+  document.getElementById('veil').classList.toggle('show');
+}
+function search(){
+  var v=document.getElementById('s').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(function(e){
+    e.style.display=e.innerText.toLowerCase().includes(v)?'block':'none';
+  });
 }
 </script>
 </body>
