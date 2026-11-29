@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب الأستاذ | اللغة العربية - إعداديات الريادة</title>
+<!-- أيقونة الموقع: لاستعمال صورة خاصة استبدل السطر التالي بـ <link rel="icon" type="image/png" href="icon.png"> -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a5c3a'/><text y='.9em' x='12' font-size='80'>📚</text></svg>">
+<meta name="theme-color" content="#1a5c3a">
 <style>
 :root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5;--w:260px}
 *{box-sizing:border-box}
@@ -17,35 +20,30 @@ header::before{right:5%} header::after{left:5%}
 header h1{margin:0;color:var(--g);font-size:32px}
 header p{color:#555;margin:4px 0;font-size:14px}
 .layout{display:flex;align-items:flex-start;max-width:1200px;margin:auto}
-/* الشريط الجانبي */
 aside{width:var(--w);flex-shrink:0;background:#fff;margin:15px;border-radius:16px;box-shadow:0 2px 10px #0002;position:sticky;top:15px;max-height:calc(100vh - 30px);overflow-y:auto;border-top:5px solid var(--g)}
 aside h3{margin:0;padding:14px;background:var(--g);color:#fff;text-align:center;font-size:16px}
 .grp{border-bottom:1px solid #e3ece6}
 .grp>button{width:100%;background:none;border:0;padding:13px 16px;font:bold 15px Tahoma,Arial;color:var(--g);text-align:right;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.grp>button:hover{background:var(--g3)}
+.grp>button:hover,.grp.open>button{background:var(--g3)}
 .grp>button::after{content:"◂";transition:.25s;font-size:13px}
-.grp.open>button{background:var(--g3)}
 .grp.open>button::after{transform:rotate(-90deg)}
 .sub{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fafdfb}
 .sub a{display:block;padding:9px 30px 9px 14px;color:#333;text-decoration:none;font-size:14px;border-right:3px solid transparent}
 .sub a:hover{background:var(--g3);color:var(--g);border-right-color:var(--gold)}
-/* المحتوى */
 main{flex:1;min-width:0;padding:15px 0 15px 15px}
 .search{margin-bottom:15px}
 .search input{width:100%;padding:13px;border-radius:30px;border:2px solid var(--g);font-size:16px;text-align:center;font-family:inherit}
 .card{background:#fff;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g);scroll-margin-top:15px}
 .card h2{color:var(--g);margin-top:0;padding-bottom:8px;border-bottom:2px dashed #cfe3d6}
 .card h3{color:var(--g2);margin-bottom:6px}
-.badge{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px}
 .btn{background:var(--g);color:#fff;border:none;padding:11px 16px;border-radius:10px;font:bold 14px Tahoma,Arial;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}
-.btn2{background:var(--gold)} .btn3{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn3{background:#fff;color:var(--g);border:2px solid var(--g)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{border:1px solid #ddd;padding:8px;text-align:center}
 th{background:var(--g);color:#fff}
-.scroll{overflow-x:auto}
-footer{background:var(--g);color:#fff;text-align:center;padding:20px;margin-top:20px}
+.empty{color:#888;margin:4px 0}
+footer{background:var(--g);color:#fff;text-align:center;padding:18px;margin-top:20px;font-size:14px}
 footer a{color:#ffe08a}
-/* الهاتف */
 .burger{display:none;position:fixed;bottom:18px;right:18px;z-index:30;background:var(--gold);color:#fff;border:0;border-radius:50%;width:54px;height:54px;font-size:24px;box-shadow:0 3px 10px #0004;cursor:pointer}
 .veil{display:none;position:fixed;inset:0;background:#0006;z-index:19}
 @media(max-width:800px){
@@ -61,12 +59,11 @@ footer a{color:#ffe08a}
 </style>
 </head>
 <body>
-<div class="top">📚 مكتب الأستاذ - مشروع من مشاريع <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">موقع الأستاذ الحسن أيت لحسن</a></div>
+<div class="top">📚 مشروع من مشاريع <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">موقع الأستاذ الحسن أيت لحسن</a></div>
 <header>
 <h1>📚 مكتب الأستاذ</h1>
 <p>اللغة العربية - الثانوي الإعدادي - إعداديات الريادة</p>
-<p>جذاذات - مذكرات وزارية - فروض - تخطيط - دفتر النصوص - إحياء المعنى</p>
-<p>الأستاذ: الحسن أيت لحسن | 2026 / 2027</p>
+<p>الأستاذ الحسن أيت لحسن | 2026 / 2027</p>
 </header>
 
 <button class="burger" onclick="toggleSide()" aria-label="القائمة">☰</button>
@@ -74,136 +71,94 @@ footer a{color:#ffe08a}
 
 <div class="layout">
 <aside id="side">
-<h3>☰ القائمة الرئيسية</h3>
-
+<h3>☰ القائمة</h3>
 <div class="grp open"><button>📝 الجذاذات</button><div class="sub">
-<a href="#j1">🎧 فهم المسموع: موهبة تنتصر</a>
-<a href="#j2">🗣️ التحدث ص 32</a>
-<a href="#j3">📖 الجملة الاسمية ص 33</a>
+<a href="#j1">🎧 فهم المسموع</a>
+<a href="#j2">🗣️ التحدث</a>
+<a href="#j3">📖 الظاهرة اللغوية</a>
+<a href="#j4">📚 المعجم</a>
+<a href="#j5">🎤 الطلاقة</a>
+<a href="#j6">✍️ الكتابة</a>
 </div></div>
-
 <div class="grp"><button>📜 المذكرات الوزارية</button><div class="sub">
-<a href="#mouzakirat">مذكرة تنظيم السنة الدراسية</a>
-<a href="#mouzakirat">مذكرة إعداديات الريادة</a>
-<a href="#mouzakirat">مذكرة التقويم والفروض</a>
-<a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">🏛️ موقع الوزارة</a>
+<a href="#mouzakirat">المذكرات</a>
 </div></div>
-
 <div class="grp"><button>📝 الفروض والتقويم</button><div class="sub">
-<a href="#forod">المراقبة المستمرة 1</a>
+<a href="#forod">الفروض</a>
 </div></div>
-
 <div class="grp"><button>📅 التخطيط</button><div class="sub">
-<a href="#takhtit">المرحلة 1 - الأولى إعدادي</a>
+<a href="#takhtit">التوزيع الدوري</a>
 </div></div>
-
 <div class="grp"><button>📖 دفتر النصوص</button><div class="sub">
-<a href="#daftar">قالب دفتر النصوص</a>
-</div></div>
-
-<div class="grp"><button>💡 إحياء المعنى</button><div class="sub">
-<a href="#maana">البصمة ديال مكتب الأستاذ</a>
-<a href="#maana">المستجد التربوي</a>
-</div></div>
-
-<div class="grp"><button>🗄️ خزانة الأستاذ</button><div class="sub">
-<a href="maktab.html">دخول الخزانة</a>
-</div></div>
-
-<div class="grp"><button>🌐 روابط</button><div class="sub">
-<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">موقع الأستاذ الحسن أيت لحسن</a>
-<a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">وزارة التربية الوطنية</a>
+<a href="#daftar">دفتر النصوص</a>
 </div></div>
 </aside>
 
 <main>
-<div class="search"><input id="s" oninput="search()" placeholder="🔍 قلب على أي درس... مثال: موهبة تنتصر"></div>
-
-<div class="card">
-<h2>⭐ آخر ما تنزل</h2>
-<p><span class="badge">جديد</span> <b>فهم المسموع: موهبة تنتصر - ص 30</b> - المرحلة 1 / الوحدة 2</p>
-<a class="btn" href="#j1">قراءة الجذاذة</a>
-<a class="btn btn2" href="#mouzakirat">آخر المذكرات الوزارية</a>
-</div>
+<div class="search"><input id="s" oninput="search()" placeholder="🔍 ابحث عن درس"></div>
 
 <div class="card" id="jidad">
-<h2>📝 الجذاذات - التعليم الصريح</h2>
+<h2>📝 الجذاذات</h2>
 <div class="item" id="j1">
-<h3>🎧 فهم المسموع: موهبة تنتصر - ص 30</h3>
-<p><b>المرحلة 1:</b> الهوايات والاهتمامات | <b>الوحدة 2:</b> اهتماماتي الفنية | <b>نوع النص:</b> سردي</p>
-<p><b>الأهداف:</b> فهم النص المسموع - تحديد الشخصية والحدث - استخراج القيم: الصبر والانتصار</p>
-<p><b>المراحل:</b><br>
-1- التهيئة (5د): توقعات + مفردات: الموهبة، الإصرار، العقبة<br>
-2- النمذجة (10د): استماع أول + نمذجة الفهم<br>
-3- موجهة (15د): استماع ثان + أسئلة: من البطل؟ ما موهبته؟ ما الصعوبات؟ كيف انتصر؟<br>
-4- مستقلة (15د): الفكرة العامة + القيمة المستفادة<br>
-5- تقويم (10د): هل الموهبة وحدها كافية؟ أم تحتاج الصبر والعمل؟</p>
-<button class="btn" onclick="window.print()">🖨️ طباعة / تحميل الجذاذة</button>
+<h3>🎧 فهم المسموع</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 <hr>
 <div class="item" id="j2">
-<h3>🗣️ التحدث: أعبر عن اهتماماتي الفنية المفضلة - ص 32</h3>
-<p>قريبا - الحصة الموالية مباشرة بعد فهم المسموع</p>
+<h3>🗣️ التحدث</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 <hr>
 <div class="item" id="j3">
-<h3>📖 الظاهرة اللغوية: الجملة الاسمية - ص 33</h3>
-<p>قريبا - المبتدأ والخبر</p>
+<h3>📖 الظاهرة اللغوية</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
+</div>
+<hr>
+<div class="item" id="j4">
+<h3>📚 المعجم</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
+</div>
+<hr>
+<div class="item" id="j5">
+<h3>🎤 الطلاقة</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
+</div>
+<hr>
+<div class="item" id="j6">
+<h3>✍️ الكتابة</h3>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 </div>
 
 <div class="card" id="mouzakirat">
 <h2>📜 المذكرات الوزارية</h2>
-<p>📄 <b>مذكرة تنظيم السنة الدراسية 2026/2027</b> - <a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">تحميل من الموقع الرسمي</a></p>
-<p>📄 <b>مذكرة إعداديات الريادة - التعليم الصريح</b> - <a href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">تحميل</a></p>
-<p>📄 <b>مذكرة التقويم والفروض</b> - قريبا</p>
-<a class="btn btn3" href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">🏛️ دخول للموقع الرسمي للوزارة</a>
+<p class="empty">سيُضاف المحتوى هنا.</p>
+<a class="btn btn3" href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank">🏛️ الموقع الرسمي للوزارة</a>
 </div>
 
 <div class="card" id="forod">
-<h2>📝 الفروض - المراقبة المستمرة 1</h2>
-<div class="scroll"><table><tr><th>المجال</th><th>النقطة</th></tr>
-<tr><td>فهم المقروء - استخراج الأفكار</td><td>/ 8</td></tr>
-<tr><td>المعجم والتعابير</td><td>/ 4</td></tr>
-<tr><td>الظاهرة اللغوية: الجملة الفعلية والاسمية</td><td>/ 4</td></tr>
-<tr><td>الإنتاج الكتابي: نص سردي</td><td>/ 4</td></tr>
-<tr><td><b>المجموع</b></td><td><b>/ 20</b></td></tr></table></div>
+<h2>📝 الفروض والتقويم</h2>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 
 <div class="card" id="takhtit">
-<h2>📅 التخطيط - المرحلة 1 - الأولى إعدادي</h2>
-<div class="scroll"><table><tr><th>الأسبوع</th><th>الحصة 1</th><th>الحصة 2</th><th>الحصة 3</th><th>الحصة 4</th></tr>
-<tr><td>الأسبوع 1</td><td>المعجم ص 6</td><td>فهم المسموع: الأديب الناشئ ص 10</td><td>التحدث ص 12</td><td>الجملة الفعلية ص 13</td></tr>
-<tr><td>الأسبوع 3</td><td>دعم الوحدة 1</td><td>المعجم ص 26</td><td><b>موهبة تنتصر ص 30 ← أنت هنا</b></td><td>التحدث ص 32</td></tr>
-<tr><td>الأسبوع 4</td><td>الجملة الاسمية ص 33</td><td>الطلاقة: هكذا بدأت المسرح</td><td>ورشة الكتابة 2</td><td>دعم المرحلة 1</td></tr></table></div>
+<h2>📅 التخطيط</h2>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 
 <div class="card" id="daftar">
-<h2>📖 دفتر النصوص - قالب واجد</h2>
-<p>القسم: ........ | التاريخ: ........</p>
-<p>المكون: فهم المسموع | الدرس: موهبة تنتصر ص 30</p>
-<p>ما تم إنجازه: الاستماع + استخراج الأفكار + التعبير عن الرأي</p>
-<p>الصعوبات: الخلط بين الفكرة العامة والجزئية</p>
-<p>العلاج: إعادة الاستماع مع أسئلة موجهة</p>
+<h2>📖 دفتر النصوص</h2>
+<p class="empty">سيُضاف المحتوى هنا.</p>
 </div>
 
-<div class="card" id="maana">
-<h2>💡 إحياء المعنى - البصمة ديال مكتب الأستاذ</h2>
-<p><b>درس موهبة تنتصر:</b> الله عطى لكل واحد موهبة. المشكل ماشي في الموهبة، المشكل هو ملي كنستسلمو. بطل النص ما انتصرش حيت موهوب، انتصر حيت صبر.</p>
-<p><b>سؤال للحياة:</b> شنو هي الموهبة اللي عطاك الله؟ وشنو غادي تدير بيها هاد الأسبوع؟</p>
-</div>
 </main>
 </div>
 
 <footer>
-<h3>مكتب الأستاذ</h3>
-<p>مشروع من مشاريع <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">موقع الأستاذ الحسن أيت لحسن</a></p>
-<p>صدقة جارية - لكل أستاذ وأستاذة ❤️</p>
-<p><a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">⬅️ الرجوع للموقع الرئيسي</a></p>
+مكتب الأستاذ | <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الرجوع إلى الموقع الرئيسي</a>
 </footer>
 
 <script>
-// القوائم المنسدلة: واحدة مفتوحة في كل مرة
 document.querySelectorAll('.grp').forEach(function(g){
   var sub=g.querySelector('.sub');
   if(g.classList.contains('open'))sub.style.maxHeight=sub.scrollHeight+'px';
@@ -215,7 +170,6 @@ document.querySelectorAll('.grp').forEach(function(g){
     if(!was){g.classList.add('open');sub.style.maxHeight=sub.scrollHeight+'px';}
   });
 });
-// إغلاق الشريط بعد الضغط على رابط (الهاتف)
 document.querySelectorAll('.sub a').forEach(function(a){
   a.addEventListener('click',function(){
     document.getElementById('side').classList.remove('show');
